@@ -1,0 +1,5 @@
+.idea/
+render_dataset/
+render_configs/
+__pycache__/
+*.pyc

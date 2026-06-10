@@ -1,0 +1,24 @@
+import os
+import subprocess
+import time
+
+dataroot = "../JSON/"
+scenes = os.listdir(dataroot)
+# timesum = 0
+for scene in scenes:
+    flielist = [f for f in os.listdir(dataroot + scene) if f.endswith('.json') and 'scene' in f]
+    # flielist = [f for f in os.listdir(dataroot + scene) if f.endswith('.json') and 'scene' not in f]
+    for filename in flielist:
+
+        filepath = dataroot + scene + "/" + filename
+
+        if filename.endswith('json'):
+            print(filepath)
+            start = time.time()
+            res = subprocess.Popen("D:\\tungsten\\tungsten-0.2.2-official\\tungsten.exe " + filepath, shell=True)
+            res.wait()
+            end = time.time()
+            print(start - end)
+            # timesum += end - start
+
+# print(timesum / 197)
